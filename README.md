@@ -1,27 +1,18 @@
-# `@mnx/eslint-config`
+# `@mnx.p/eslint-config`
 
-Shared ESLint and Prettier configuration for repositories.
+Shared ESLint configuration for `mnx` repositories.
 
-This package exports a ready-to-use ESLint config that combines:
-
-- `@typescript-eslint/parser`
-- `@stylistic/eslint-plugin`
-- `eslint-plugin-prettier`
-- `eslint-config-prettier`
-
-It is intended to be consumed from application or library projects that want a consistent linting baseline.
+This package exports the root ESLint config from [`index.js`](./index.js), which re-exports the shared rules in [`.eslintrc.js`](./.eslintrc.js).
 
 ## Installation
 
-Install the config and its peer dependencies in the project that will use it:
+Install the package and its peer dependencies in the project that will use it:
 
 ```bash
-npm install --save-dev @mnx/eslint-config eslint prettier \
+npm install --save-dev @mnx.p/eslint-config eslint prettier \
   @stylistic/eslint-plugin @typescript-eslint/eslint-plugin \
   @typescript-eslint/parser eslint-config-prettier eslint-plugin-prettier
 ```
-
-If you already manage those dependencies elsewhere, make sure the versions remain compatible with the package peer dependency ranges.
 
 ## Usage
 
@@ -31,44 +22,37 @@ Extend the config from your project-level ESLint config.
 
 ```js
 module.exports = {
-    extends: ['@mnx/eslint-config'],
+    extends: ['@mnx.p/eslint-config'],
 };
 ```
 
-If your project needs additional rules, add them locally after extending this config.
+If your project needs extra rules, add them after extending the shared config.
 
-### TypeScript projects
+## What it includes
 
-The exported config already uses `@typescript-eslint/parser` and enables TypeScript-aware rules. No extra wiring is needed beyond installing the peer dependencies.
+The shared config currently:
 
-## What this config enforces
-
-The shared config currently enables the following behavior:
-
-- Uses `@typescript-eslint/parser` with `sourceType: "module"`
-- Ignores `node_modules`, `.aws-sam`, and `dist`
-- Enables `plugin:prettier/recommended`
-- Enforces `eqeqeq`
-- Enforces `@typescript-eslint/explicit-module-boundary-types`
-- Disallows extra semicolons via `@stylistic/no-extra-semi`
-- Applies Prettier settings:
-  - semicolons required
+- uses `@typescript-eslint/parser`
+- enables `plugin:prettier/recommended`
+- ignores `node_modules`, `.aws-sam`, and `dist`
+- enforces `eqeqeq`
+- enforces `@typescript-eslint/explicit-module-boundary-types`
+- disallows extra semicolons with `@stylistic/no-extra-semi`
+- applies Prettier settings for:
+  - semicolons
   - single quotes
   - trailing commas where valid
   - `printWidth: 120`
   - `tabWidth: 4`
 
-## Package entry point
-
-The package root exports [`index.js`](./index.js), which re-exports [`.eslintrc.js`](./.eslintrc.js).
-
-## Repository layout
+## Package contents
 
 - [`index.js`](./index.js) - package entry point
-- [`.eslintrc.js`](./.eslintrc.js) - shared ESLint/Prettier configuration
+- [`.eslintrc.js`](./.eslintrc.js) - shared ESLint configuration
 - [`package.json`](./package.json) - package metadata and dependency declarations
 
-## Publishing
+## Notes
 
-This repository is structured as a small shareable config package. There is no build step and no test suite defined in `package.json`.
-
+- The package is published as a small CommonJS config package.
+- There is no build step.
+- There is no test suite defined in `package.json`.
